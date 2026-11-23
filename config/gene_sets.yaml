@@ -1,0 +1,134 @@
+datasets:
+  GSE201254:
+    conditions:
+      NoCrush: "GSE201254_count_mat_Control-NoCrush.csv.gz"
+      ONC2D:   "GSE201254_count_mat_Control-ONC2D.csv.gz"
+      ONC7d:   "GSE201254_count_mat_Control-ONC7d.csv.gz"
+  GSE206626:
+    samples:
+      reg1: "GSE206622_Pten_KO_regRGCs-1.txt.gz"
+      sur1: "GSE206623_Pten_KO_surRGCs-1.txt.gz"
+      reg2: "GSE206624_Pten_KO_regRGCs-2.txt.gz"
+
+oxphos:
+  source: "MitoCarta 3.0, sheet C MitoPathways, orthologs via babelgene"
+  version: "MitoCarta3.0"
+  build_from_mitocarta: true
+  complex_map:
+    "Complex I": "CI"
+    "Complex II": "CII"
+    "Complex III": "CIII"
+    "Complex IV": "CIV"
+    "Complex V": "CV"
+
+metabolic:
+  Glycolysis_flux:
+    source: "MSigDB v2026.2.Mm HALLMARK_GLYCOLYSIS"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "mh.all.v2026.2.Mm.symbols.gmt"
+      term: "HALLMARK_GLYCOLYSIS"
+
+  Lactate_production:
+    source: "MSigDB v2026.2.Mm REACTOME_PYRUVATE_METABOLISM"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m2.cp.reactome.v2026.2.Mm.symbols.gmt"
+      term: "REACTOME_PYRUVATE_METABOLISM"
+    note: "45 genes including Ldha (pyruvate-to-lactate interconversion). Distinct from Lactate_export (Slc16a1/Slc16a3 transporters)."
+
+  Lactate_export:
+    source: "MSigDB v2026.2.Mm GOBP_LACTATE_TRANSMEMBRANE_TRANSPORT"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m5.go.bp.v2026.2.Mm.symbols.gmt"
+      term: "GOBP_LACTATE_TRANSMEMBRANE_TRANSPORT"
+
+  PPP:
+    source: "MSigDB v2026.2.Mm REACTOME_PENTOSE_PHOSPHATE_PATHWAY"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m2.cp.reactome.v2026.2.Mm.symbols.gmt"
+      term: "REACTOME_PENTOSE_PHOSPHATE_PATHWAY"
+
+  Thioredoxin:
+    source: "Curated: Txn1 + Txnrd1 (system components)"
+    version: "manual-v1"
+    genes: ["Txn1", "Txnrd1"]
+    note: "No MSigDB Hallmark/Reactome pathway covers the thioredoxin system at this granularity; Txnip scored separately."
+
+  Txnip_inhibitor:
+    source: "Curated: Txnip (TXN inhibitor, reported separately)"
+    version: "manual-v1"
+    genes: ["Txnip"]
+
+  Glutathione:
+    source: "MSigDB v2026.2.Mm GOBP_GLUTATHIONE_METABOLIC_PROCESS"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m5.go.bp.v2026.2.Mm.symbols.gmt"
+      term: "GOBP_GLUTATHIONE_METABOLIC_PROCESS"
+
+  # ------------------------------------------------------------------
+  # Reference axes for 08b RAG-definition dissection.
+  # Versioned MSigDB v2026.2.Mm sets, resolved at runtime from local
+  # GMT files under GMT_DIR. Keys are prefixed ref_ so that 08b can
+  # select them with grep("^ref_", names(sets)) without colliding
+  # with the seven metabolic features above.
+  #
+  # ref_maturation uses GOBP_REGULATION_OF_NEURON_PROJECTION_DEVELOPMENT
+  # because GOBP_NEURON_PROJECTION_DEVELOPMENT is not present in the
+  # local m5.go.bp.v2026.2.Mm.symbols.gmt file (verified against the
+  # 7738 terms in that file).
+  # ------------------------------------------------------------------
+  ref_maturation:
+    source: "MSigDB v2026.2.Mm GOBP_REGULATION_OF_NEURON_PROJECTION_DEVELOPMENT"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m5.go.bp.v2026.2.Mm.symbols.gmt"
+      term: "GOBP_REGULATION_OF_NEURON_PROJECTION_DEVELOPMENT"
+
+  ref_injury_inflammation:
+    source: "MSigDB v2026.2.Mm HALLMARK_TNFA_SIGNALING_VIA_NFKB"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "mh.all.v2026.2.Mm.symbols.gmt"
+      term: "HALLMARK_TNFA_SIGNALING_VIA_NFKB"
+
+  ref_cell_cycle:
+    source: "MSigDB v2026.2.Mm HALLMARK_E2F_TARGETS"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "mh.all.v2026.2.Mm.symbols.gmt"
+      term: "HALLMARK_E2F_TARGETS"
+
+  ref_oxidative_stress:
+    source: "MSigDB v2026.2.Mm GOBP_RESPONSE_TO_OXIDATIVE_STRESS"
+    version: "MSigDB v2026.2.Mm"
+    gmt:
+      file: "m5.go.bp.v2026.2.Mm.symbols.gmt"
+      term: "GOBP_RESPONSE_TO_OXIDATIVE_STRESS"
+
+rag:
+  Li:
+    source: "Li et al. Neuron 2022, regRGC-upregulated DEGs (Table S2), top 5 by fold change"
+    version: "Li2022"
+    genes: ["Anxa2", "Spp1", "Mpp1", "Lgals1", "Plin2"]
+    note: "Sprr1a/Gap43/Klf6 are canonical RAGs but not in Li et al. regRGC DEG list, so excluded."
+
+  Jacobi:
+    source: "Jacobi et al. Neuron 2022, Table S4 left panel (MR- vs MR+ C/PSCKO), MR+ enriched (logFC > 0)"
+    version: "Jacobi2022"
+    genes: null
+    from_table:
+      path: "config/data/Table_S4_MRpos_clean.csv"
+      sheet: 1
+      filter:
+        direction_column: "direction"
+        direction_value:  "MR+"
+        logfc_column: "logFC"
+        logfc_min: 0.585
+        fdr_column: "pval_adj"
+        fdr_max: 0.01
+      gene_column: "gene"
+    note: "142 MR+ genes from Table S4 left panel; 120 retained after intersecting with GSE206626 matrices. The 22 excluded are mitochondrial (mt-Tg, mt-Tr), predicted Gm genes, miRNA host genes, pseudogenes, or unannotated (NA.463), which are filtered during GSE206626 preprocessing and are not appropriate for UCell scoring. The 306-gene figure in the paper text likely includes both directions or a different cutoff."    
